@@ -1502,10 +1502,10 @@
         @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition:none!important}}
     </style>
 </head>
-<body>
+<body data-yiqi-game="math-tug" style="--yiqi-accent:#5e5ce6;--yiqi-accent-soft:#efefff">
     <div class="viewport">
         <div class="app" id="appContainer">
-            <div class="topbar">
+            <div class="topbar" data-yiqi-toolbar>
                 <div class="toolbar">
                     <label class="pill-btn timer-config">
                         倒计时
@@ -1524,9 +1524,9 @@
                             <option value="hard">🔥 困难</option>
                         </select>
                     </div>
-                    <button class="pill-btn primary" id="startBtn">开始</button>
-                    <button class="pill-btn" id="resetBtn">重置比赛</button>
-                    <button class="pill-btn" id="settingsBtn">比赛设置</button>
+                    <button class="pill-btn primary" id="startBtn" data-yiqi-action="answer">开始</button>
+                    <button class="pill-btn" id="resetBtn" data-yiqi-action="secondary">重置比赛</button>
+                    <button class="pill-btn" id="settingsBtn" data-yiqi-action="secondary">比赛设置</button>
                 </div>
             </div>
             <div class="layout">
@@ -1607,7 +1607,7 @@
             <div class="sub">请输入孩子的班级和姓名，验证身份后开始比赛</div>
             <div class="field"><label for="loginClass">班级</label><select id="loginClass"><option value="1班">1班</option><option value="2班">2班</option><option value="3班" selected>3班</option><option value="4班">4班</option><option value="5班">5班</option><option value="6班">6班</option><option value="7班">7班</option></select></div>
             <div class="field"><label for="loginName">孩子姓名</label><input type="text" id="loginName" placeholder="请输入孩子的姓名" maxlength="20" /></div>
-            <button class="login-btn" id="loginBtn">✅ 验证并开始</button>
+            <button class="login-btn" id="loginBtn" data-yiqi-action="answer">✅ 验证并开始</button>
             <div class="login-error" id="loginError"></div>
             <div class="login-success" id="loginSuccess"></div>
         </div>
@@ -2309,6 +2309,7 @@ window.fetch = function(url, options) {
             ok.type = 'button';
             ok.className = 'confirm';
             ok.textContent = '提交';
+            ok.dataset.yiqiAction = 'answer';
             ok.addEventListener('click', () => { if (!(state.isAI && team === 'B')) submitAnswer(team) });
             if (state.isAI && team === 'B') { cl.disabled = !0;
                 ok.disabled = !0 }
