@@ -2417,7 +2417,9 @@ window.fetch = function(url, options) {
             renderProgress();
             updateModeStatus();
             if (state.loggedIn && !state.submitted) {
-                try { await submitScore(state.userClass, state.userName, state.scoreB);
+                try {
+                    const personalScore = state.isAI ? state.scoreA : state.scoreB;
+                    await submitScore(state.userClass, state.userName, personalScore);
                     state.submitted = !0 } catch (e) { console.error(e) }
                 await renderRank()
             }
