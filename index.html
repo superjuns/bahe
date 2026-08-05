@@ -2744,9 +2744,11 @@ window.fetch = function(url, options) {
                 if (!subs || !subs.length) { c.innerHTML = '<div class="rank-empty">暂无记录，快来挑战吧！</div>'; return }
                 // 只保留当天的提交记录（北京时间）
                 const todayStr = getBeijingTodayStr();
+                const studentScoreCutover = new Date('2026-08-05T01:31:14Z').getTime();
                 const todaySubs = subs.filter(function(item) {
                     const dateStr = item.submitted_at || item.timestamp || item.createTime || '';
-                    return String(dateStr).slice(0, 10) === todayStr;
+                    const submittedAt = new Date(dateStr).getTime();
+                    return String(dateStr).slice(0, 10) === todayStr && submittedAt >= studentScoreCutover;
                 });
                 if (!todaySubs.length) { c.innerHTML = '<div class="rank-empty">今日暂无记录，快来挑战吧！</div>'; return }
                 const map = new Map();
