@@ -523,7 +523,7 @@
             width: 20px;
             height: 58px;
             transform: translate(-50%, -50%);
-            transition: left .35s;
+            transition: left .9s cubic-bezier(.22, 1, .36, 1);
         }
         .rope-marker::before {
             content: "";
@@ -551,13 +551,15 @@
             display: flex;
             gap: 34px;
             transform: translateY(-50%);
-            transition: transform .35s;
+            transition: transform .8s cubic-bezier(.22, 1, .36, 1);
         }
         .team-group.left {
             left: calc(50% - 280px + var(--group-shift, 0px));
+            transition-property: left, transform;
         }
         .team-group.right {
             right: calc(50% - 280px - var(--group-shift, 0px));
+            transition-property: right, transform;
         }
         .player {
             width: 100px;
@@ -605,11 +607,11 @@
             }
         }
         .is-playing .player.left-lean {
-            animation: pulling-left .8s infinite ease-in-out;
+            animation: pulling-left 1.45s infinite ease-in-out;
         }
         .is-playing .player.right-lean {
-            animation: pulling-right .8s infinite ease-in-out;
-            animation-delay: .1s;
+            animation: pulling-right 1.45s infinite ease-in-out;
+            animation-delay: .18s;
         }
         .status-bar {
             display: flex;
@@ -1089,7 +1091,7 @@
             justify-content: center;
             flex-direction: column;
             padding: 30px;
-            animation: fadeInRotate .5s;
+            animation: fadeInRotate .8s cubic-bezier(.22, 1, .36, 1);
         }
         .rotate-overlay.show {
             display: flex;
@@ -1114,7 +1116,7 @@
             font-size: 100px;
             margin-bottom: 16px;
             display: inline-block;
-            animation: rotatePhone 2.4s ease-in-out infinite;
+            animation: rotatePhone 4.2s ease-in-out infinite;
         }
         @keyframes rotatePhone {
             0%,
@@ -1146,7 +1148,7 @@
         .rotate-arrow {
             font-size: 48px;
             display: inline-block;
-            animation: arrowBounce 1.6s ease-in-out infinite;
+            animation: arrowBounce 2.6s ease-in-out infinite;
             color: #6eb8ff;
         }
         @keyframes arrowBounce {
