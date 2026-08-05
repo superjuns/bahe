@@ -1500,6 +1500,80 @@
         .win-overlay{backdrop-filter:blur(5px)!important}.save-btn{background:var(--blue)!important}
         @media(max-width:900px){.app{width:100%!important;height:100%!important}.layout{gap:10px!important}.card{border-radius:18px!important}}
         @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition:none!important}}
+
+        /* 手机横屏：比赛与红方答题区同屏，操作时不需要上下滑动 */
+        @media (orientation:landscape) and (min-width:600px) and (max-height:600px) {
+            html,body{width:100%;height:100%;overflow:hidden!important;overscroll-behavior:none}
+            .viewport{
+                position:fixed!important;inset:0!important;display:flex!important;
+                padding:4px!important;overflow:hidden!important;min-height:0!important
+            }
+            .app,.app.force-landscape{
+                width:100%!important;height:100%!important;min-height:0!important;
+                padding:3px!important;transform:none!important;overflow:hidden!important
+            }
+            .topbar,.app.force-landscape .topbar{
+                flex:0 0 auto!important;min-height:38px!important;margin:0 0 4px!important;
+                padding:3px 5px!important;border-radius:12px!important;overflow-x:auto!important;
+                scrollbar-width:none
+            }
+            .topbar::-webkit-scrollbar{display:none}
+            .toolbar{width:100%;gap:4px!important;flex-wrap:nowrap!important;justify-content:center!important}
+            .pill-btn,.app.force-landscape .topbar .pill-btn{
+                min-height:30px!important;padding:4px 8px!important;border-radius:9px!important;
+                font-size:11px!important;box-shadow:none!important
+            }
+            .timer-config{gap:3px!important;padding:2px 5px!important;font-size:10px!important}
+            .timer-config>span:last-child{display:none}
+            .timer-controls button,.app.force-landscape .timer-controls button{width:22px!important;height:22px!important;font-size:13px!important}
+            .timer-config input,.app.force-landscape .timer-config input{width:30px!important;padding:2px 0!important;font-size:12px!important}
+            .difficulty-select,.app.force-landscape .difficulty-select{gap:2px!important;padding:2px 4px!important;border-radius:9px!important}
+            .difficulty-select label{display:none}
+            .difficulty-select select,.app.force-landscape .difficulty-select select{max-width:66px!important;padding:2px 0!important;font-size:10px!important}
+
+            .layout,.app.force-landscape .layout{
+                grid-template-columns:minmax(150px,.78fr) minmax(250px,1.35fr) minmax(190px,1fr)!important;
+                gap:4px!important;align-items:stretch!important;min-height:0!important;overflow:hidden!important
+            }
+            .card{border-radius:12px!important;box-shadow:0 3px 12px rgba(0,0,0,.05)!important}
+            .team-card{height:100%!important;min-height:0!important}
+            .team-header,.app.force-landscape .team-header{min-height:29px!important;padding:3px 5px!important;gap:3px!important}
+            .team-header .left-group,.team-header .right-group{gap:3px!important}
+            .team-header .team-name,.app.force-landscape .team-header .team-name{font-size:11px!important}
+            .mode-badge{font-size:9px!important;padding:2px 4px!important;white-space:nowrap}
+            .score-dot,.app.force-landscape .score-dot{min-width:23px!important;height:23px!important;padding:0 4px!important;font-size:12px!important}
+            .ready-btn,.app.force-landscape .ready-btn{min-height:20px!important;padding:1px 4px!important;font-size:8px!important;border-width:1px!important}
+            .team-body,.app.force-landscape .team-body{padding:4px!important;gap:3px!important;min-height:0!important;overflow:hidden!important}
+            .question-text,.app.force-landscape .question-text{min-height:38px!important;padding:3px!important;border-radius:8px!important;font-size:16px!important;line-height:1.1!important}
+            .question-meta{display:none!important}
+            .answer-screen,.app.force-landscape .answer-screen{min-height:30px!important;padding:2px 5px!important;border-width:1px!important;border-radius:8px!important;font-size:18px!important}
+            .feedback{min-height:13px!important;font-size:9px!important;line-height:13px!important}
+            .numeric-pad{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:3px!important}
+            .pad-btn,.choice-btn,.app.force-landscape .pad-btn,.app.force-landscape .choice-btn{
+                min-height:30px!important;padding:0!important;border-radius:7px!important;
+                font-size:14px!important;box-shadow:inset 0 0 0 1px #ededee!important
+            }
+            .choice-grid{gap:3px!important}
+
+            .arena{height:100%!important;min-height:0!important;padding:4px!important;display:flex!important;flex-direction:column!important;gap:3px!important}
+            .arena-top,.app.force-landscape .arena-top{min-height:37px!important;padding:3px 7px!important;border-radius:9px!important}
+            .arena-stat .label{font-size:8px!important}
+            .arena-stat .value,.app.force-landscape .arena-stat .value{font-size:17px!important;line-height:1!important}
+            .timer,.app.force-landscape .timer{padding:2px 6px!important;border-radius:7px!important;font-size:17px!important}
+            .arena-stage,.app.force-landscape .arena-stage{height:auto!important;min-height:118px!important;flex:1 1 auto!important;border-radius:10px!important}
+            .player,.app.force-landscape .player{width:38px!important;height:57px!important}
+            .team-group,.app.force-landscape .team-group{gap:8px!important}
+            .app.force-landscape .team-group.left{left:calc(50% - 96px + var(--group-shift,0px))!important}
+            .app.force-landscape .team-group.right{right:calc(50% - 96px - var(--group-shift,0px))!important}
+            .ground,.app.force-landscape .ground{bottom:34px!important}
+            .status-bar{gap:3px!important;padding:0!important;min-height:20px!important}
+            .status-pill,.app.force-landscape .status-pill{padding:2px 4px!important;border-radius:6px!important;font-size:8px!important;white-space:nowrap}
+            .rank-wrapper{min-height:25px!important;overflow:hidden!important}
+            .rank-panel,.app.force-landscape .rank-panel{max-height:25px!important;padding:4px 7px!important;border-radius:8px!important;overflow:hidden!important}
+            .rank-panel h3{margin:0!important;font-size:10px!important;line-height:17px!important}
+            .rank-panel h3 .refresh-btn,#rankList{display:none!important}
+            .arena:has(.arena-stage.is-playing) .rank-wrapper{display:none!important}
+        }
     </style>
 </head>
 <body data-yiqi-game="math-tug" style="--yiqi-accent:#5e5ce6;--yiqi-accent-soft:#efefff">
