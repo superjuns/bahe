@@ -2477,6 +2477,11 @@ window.fetch = function(url, options) {
             }
         }
 
+        function emitTugFeedback(type, detail) {
+            const feedback = window.__yiqiSdkBridge && window.__yiqiSdkBridge.feedback;
+            if (feedback && typeof feedback[type] === 'function') feedback[type](detail || {});
+        }
+
         async function endMatch(msg) {
             if (state.ended) return;
             state.ended = !0;
@@ -2645,12 +2650,19 @@ window.fetch = function(url, options) {
                     state.pull-- }
                 const who = team === 'A' ? state.teamNameA + (state.isAI ? '(AI)' : '(家长)') : state.teamNameB + '(孩子)';
                 setFeedback(team, '✅ 回答正确！' + who + ' 拉动 1 格', 'ok');
-                if (!(state.isAI && team === 'A')) playSound('correct')
+                if (!(state.isAI && team === 'A')) {
+                    playSound('correct');
+                    emitTugFeedback('correct', { team, scoreA:state.scoreA, scoreB:state.scoreB, pull:state.pull });
+                    emitTugFeedback('progress', { completed:team === 'A' ? state.scoreA : state.scoreB, total:null, pull:state.pull });
+                }
             } else {
                 ts.answer = '';
                 ts.selected = '';
                 setFeedback(team, '❌ 回答错误，请再试一次', 'bad');
-                if (!(state.isAI && team === 'A')) playSound('wrong');
+                if (!(state.isAI && team === 'A')) {
+                    playSound('wrong');
+                    emitTugFeedback('wrong', { team, answer:sub, expected:ans });
+                }
                 if (state.isAI && team === 'A') { clearAI();
                     setTimeout(() => { if (!state.ended && !state.teamA.locked) aiAnswer() }, 800) }
                 updateDisplay(team);
