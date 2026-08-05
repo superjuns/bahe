@@ -2148,9 +2148,13 @@ window.fetch = function(url, options) {
         function updateReadyUI() {
             el.readyA.className = 'ready-btn ' + (state.readyA ? 'ready' : 'not-ready');
             el.readyA.textContent = state.readyA ? '✅ 已准备' : '⏳ 未准备';
-            if (state.isAI) { el.readyB.className = 'ready-btn ai-mode';
-                el.readyB.textContent = '🤖 AI对手';
-                el.readyB.disabled = !0 } else { el.readyB.className = 'ready-btn ' + (state.readyB ? 'ready' : 'not-ready');
+            if (state.isAI) { el.readyA.className = 'ready-btn ai-mode';
+                el.readyA.textContent = '🤖 AI对手';
+                el.readyA.disabled = !0;
+                el.readyB.className = 'ready-btn ' + (state.readyB ? 'ready' : 'not-ready');
+                el.readyB.textContent = state.readyB ? '✅ 已准备' : '⏳ 未准备';
+                el.readyB.disabled = !1 } else { el.readyA.disabled = !1;
+                el.readyB.className = 'ready-btn ' + (state.readyB ? 'ready' : 'not-ready');
                 el.readyB.textContent = state.readyB ? '✅ 已准备' : '⏳ 未准备';
                 el.readyB.disabled = !1 }
             updateModeStatus()
@@ -2175,8 +2179,8 @@ window.fetch = function(url, options) {
             } else if (state.mode === 'dual') txt = '👨‍👦 双人拔河 (家长 vs 孩子)';
             else if (state.mode === 'single') txt = '🤖 单人拔河 (孩子 vs AI)';
             el.modeStatus.textContent = '模式: ' + txt;
-            if (state.mode === 'single') { el.badgeA.textContent = '👨 家长';
-                el.badgeB.textContent = '🤖 AI' } else if (state.mode === 'dual') { el.badgeA.textContent = '👨 家长';
+            if (state.mode === 'single') { el.badgeA.textContent = '🤖 AI';
+                el.badgeB.textContent = '👶 孩子' } else if (state.mode === 'dual') { el.badgeA.textContent = '👨 家长';
                 el.badgeB.textContent = '👶 孩子' } else { el.badgeA.textContent = '👨 家长';
                 el.badgeB.textContent = '👶 孩子' }
         }
@@ -2253,7 +2257,7 @@ window.fetch = function(url, options) {
                     const q = getTeamQuestion(team);
                     if (!q || q.type !== 'number') return;
                     const ts = getTeamState(team);
-                    if (ts.locked || (state.isAI && team === 'B')) return;
+                    if (ts.locked || (state.isAI && team === 'A')) return;
                     if (k === '清空') { ts.answer = '';
                         setFeedback(team, '');
                         updateDisplay(team); return }
@@ -2262,7 +2266,7 @@ window.fetch = function(url, options) {
                     ts.answer += k;
                     updateDisplay(team)
                 });
-                if (state.isAI && team === 'B') b.disabled = !0;
+                if (state.isAI && team === 'A') b.disabled = !0;
                 w.appendChild(b)
             });
             return w
@@ -2281,14 +2285,14 @@ window.fetch = function(url, options) {
                 b.textContent = opt;
                 b.addEventListener('click', () => {
                     const ts = getTeamState(team);
-                    if (ts.locked || (state.isAI && team === 'B')) return;
+                    if (ts.locked || (state.isAI && team === 'A')) return;
                     ts.selected = opt;
                     updateDisplay(team);
                     [...c.children].forEach(n => n.classList.remove('selected'));
                     b.classList.add('selected');
                     setFeedback(team, '')
                 });
-                if (state.isAI && team === 'B') b.disabled = !0;
+                if (state.isAI && team === 'A') b.disabled = !0;
                 c.appendChild(b)
             });
             const a = document.createElement('div');
@@ -2299,7 +2303,7 @@ window.fetch = function(url, options) {
             cl.textContent = '重选';
             cl.addEventListener('click', () => {
                 const ts = getTeamState(team);
-                if (ts.locked || (state.isAI && team === 'B')) return;
+                if (ts.locked || (state.isAI && team === 'A')) return;
                 ts.selected = '';
                 updateDisplay(team);
                 [...c.children].forEach(n => n.classList.remove('selected'));
@@ -2310,8 +2314,8 @@ window.fetch = function(url, options) {
             ok.className = 'confirm';
             ok.textContent = '提交';
             ok.dataset.yiqiAction = 'answer';
-            ok.addEventListener('click', () => { if (!(state.isAI && team === 'B')) submitAnswer(team) });
-            if (state.isAI && team === 'B') { cl.disabled = !0;
+            ok.addEventListener('click', () => { if (!(state.isAI && team === 'A')) submitAnswer(team) });
+            if (state.isAI && team === 'A') { cl.disabled = !0;
                 ok.disabled = !0 }
             a.append(cl, ok);
             outer.append(c, a);
@@ -2323,7 +2327,7 @@ window.fetch = function(url, options) {
                 q = getTeamQuestion(team);
             inp.innerHTML = '';
             if (!q) return;
-            if (state.isAI && team === 'B') {
+            if (state.isAI && team === 'A') {
                 const d = document.createElement('div');
                 d.style.cssText = 'text-align:center;padding:20px 0;font-weight:700;color:#8e44ad;font-size:20px';
                 d.textContent = '🤖 AI 思考中...';
@@ -2379,7 +2383,7 @@ window.fetch = function(url, options) {
         }
 
         function buildTimeoutMsg() {
-            if (state.scoreA > state.scoreB) return { text: '⏰ 时间到！\n' + state.teamNameA + '（家长）获胜！', icon: '🥇' };
+            if (state.scoreA > state.scoreB) return { text: '⏰ 时间到！\n' + state.teamNameA + (state.isAI ? '（AI）' : '（家长）') + '获胜！', icon: '🥇' };
             if (state.scoreB > state.scoreA) return { text: '⏰ 时间到！\n' + state.teamNameB + '（孩子）获胜！', icon: '🥇' };
             return { text: '⏰ 时间到！\n双方平局！', icon: '🤝' }
         }
@@ -2418,7 +2422,7 @@ window.fetch = function(url, options) {
             updateModeStatus();
             if (state.loggedIn && !state.submitted) {
                 try {
-                    const personalScore = state.isAI ? state.scoreA : state.scoreB;
+                    const personalScore = state.scoreB;
                     await submitScore(state.userClass, state.userName, personalScore);
                     state.submitted = !0 } catch (e) { console.error(e) }
                 await renderRank()
@@ -2454,9 +2458,9 @@ window.fetch = function(url, options) {
         // ======= AI =======
         function aiAnswer() {
             if (state.ended || !state.isAI || state.aiProcessing) return;
-            const q = getTeamQuestion('B');
+            const q = getTeamQuestion('A');
             if (!q) return;
-            const ts = getTeamState('B');
+            const ts = getTeamState('A');
             if (ts.locked) return;
             state.aiProcessing = !0;
             const cfg = getDiffConfig(),
@@ -2466,19 +2470,19 @@ window.fetch = function(url, options) {
             if (q.type === 'number') sub = willCorrect ? q.answer : genWrong(q.answer);
             else sub = willCorrect ? q.answer : (q.options.filter(o => o !== q.answer)[Math.floor(Math.random() * q.options
                     .filter(o => o !== q.answer).length)] || q.answer);
-            setFeedback('B', '🤖 AI 思考中...', 'ai-thinking');
+            setFeedback('A', '🤖 AI 思考中...', 'ai-thinking');
             state.aiTimer = setTimeout(() => {
                 state.aiTimer = null;
                 state.aiProcessing = !1;
                 if (state.ended) return;
-                const q2 = getTeamQuestion('B');
+                const q2 = getTeamQuestion('A');
                 if (!q2) return;
-                const ts2 = getTeamState('B');
+                const ts2 = getTeamState('A');
                 if (ts2.locked) return;
                 if (q2.type === 'number') ts2.answer = sub;
                 else ts2.selected = sub;
-                updateDisplay('B');
-                submitAnswer('B')
+                updateDisplay('A');
+                submitAnswer('A')
             }, delay)
         }
 
@@ -2545,7 +2549,7 @@ window.fetch = function(url, options) {
             updateDisplay(team);
             renderInput(team);
             updateTop();
-            if (state.isAI && team === 'B' && !state.ended) { clearAI();
+            if (state.isAI && team === 'A' && !state.ended) { clearAI();
                 aiAnswer() }
         }
 
@@ -2556,7 +2560,7 @@ window.fetch = function(url, options) {
             const ts = getTeamState(team);
             if (ts.locked) return;
             const sub = norm(q.type === 'number' ? ts.answer : ts.selected);
-            if (!sub) { setFeedback(team, '请先输入或选择答案', 'bad'); if (!(state.isAI && team === 'B')) playSound('wrong'); return }
+            if (!sub) { setFeedback(team, '请先输入或选择答案', 'bad'); if (!(state.isAI && team === 'A')) playSound('wrong'); return }
             const ans = norm(q.answer),
                 correct = sub === ans;
             if (correct) {
@@ -2564,16 +2568,16 @@ window.fetch = function(url, options) {
                 if (team === 'A') { state.scoreA++;
                     state.pull++ } else { state.scoreB++;
                     state.pull-- }
-                const who = team === 'A' ? state.teamNameA + '(家长)' : state.teamNameB + '(孩子)';
+                const who = team === 'A' ? state.teamNameA + (state.isAI ? '(AI)' : '(家长)') : state.teamNameB + '(孩子)';
                 setFeedback(team, '✅ 回答正确！' + who + ' 拉动 1 格', 'ok');
-                if (!(state.isAI && team === 'B')) playSound('correct')
+                if (!(state.isAI && team === 'A')) playSound('correct')
             } else {
                 ts.answer = '';
                 ts.selected = '';
                 setFeedback(team, '❌ 回答错误，请再试一次', 'bad');
-                if (!(state.isAI && team === 'B')) playSound('wrong');
-                if (state.isAI && team === 'B') { clearAI();
-                    setTimeout(() => { if (!state.ended && !state.teamB.locked) aiAnswer() }, 800) }
+                if (!(state.isAI && team === 'A')) playSound('wrong');
+                if (state.isAI && team === 'A') { clearAI();
+                    setTimeout(() => { if (!state.ended && !state.teamA.locked) aiAnswer() }, 800) }
                 updateDisplay(team);
                 renderInput(team);
                 return
@@ -2652,11 +2656,11 @@ window.fetch = function(url, options) {
             } else if (!state.readyA && state.readyB) {
                 state.mode = 'single';
                 state.isAI = !0;
-                el.readyA.className = 'ready-btn not-ready';
-                el.readyA.textContent = '⏳ 未准备 (AI)';
+                el.readyA.className = 'ready-btn ai-mode';
+                el.readyA.textContent = '🤖 AI对手';
                 el.readyA.disabled = !0;
-                el.readyB.className = 'ready-btn ai-mode';
-                el.readyB.textContent = '🤖 AI对手';
+                el.readyB.className = 'ready-btn ready';
+                el.readyB.textContent = '✅ 已准备';
                 el.readyB.disabled = !0;
                 state.readyB = !0
             } else return alert('请至少让孩子准备！');
