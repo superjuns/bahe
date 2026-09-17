@@ -1999,7 +1999,7 @@ window.fetch = function(url, options) {
             if (seed !== null) r = createSeededRandom(seed);
             const rand = (min, max) => Math.floor(r() * (max - min + 1)) + min,
                 qs = [],
-                types = ['add_no_carry', 'sub_no_borrow', 'add_carry', 'sub_borrow'],
+                types = ['add_carry_100', 'sub_borrow_100', 'add_carry_100', 'sub_borrow_100', 'add_carry_100', 'sub_borrow_100', 'add_carry_100', 'sub_borrow_100', 'add_carry', 'sub_borrow'],
                 per = Math.floor(c / types.length);
             let rem = c - per * types.length;
             for (let t of types) {
@@ -2017,6 +2017,25 @@ window.fetch = function(url, options) {
                 tries = 0;
             while (tries++ < 50) {
                 switch (type) {
+                    case 'add_carry_100': {
+                        const unitsA = rand(1, 9), unitsB = rand(10 - unitsA, 9);
+                        const tensA = rand(1, 8), tensB = rand(0, 8 - tensA);
+                        a = tensA * 10 + unitsA;
+                        b = tensB * 10 + unitsB;
+                        ans = a + b;
+                        if (ans <= 20) { a += 10; ans += 10; }
+                        q = a + ' + ' + b + ' = ?';
+                        break
+                    }
+                    case 'sub_borrow_100': {
+                        const tensA = rand(2, 9), unitsA = rand(0, 8);
+                        a = tensA * 10 + unitsA;
+                        b = rand(0, tensA - 1) * 10 + rand(unitsA + 1, 9);
+                        if (a <= 20) a += 10;
+                        ans = a - b;
+                        q = a + ' - ' + b + ' = ?';
+                        break
+                    }
                     case 'add_no_carry': {
                         const t1 = rand(0, 9),
                             t2 = rand(0, 9 - t1),
@@ -2346,10 +2365,11 @@ window.fetch = function(url, options) {
 
         function getDiffConfig() {
             const d = state.difficulty;
-            if (d === 'easy') return { delayMin: 3000, delayMax: 5000, accuracy: .6 };
-            if (d === 'medium') return { delayMin: 1800, delayMax: 3200, accuracy: .8 };
-            if (d === 'hard') return { delayMin: 700, delayMax: 1800, accuracy: .95 };
-            return { delayMin: 2000, delayMax: 3500, accuracy: .75 }
+            // 课堂试玩用节奏，预留计算和输入时间；不是年级速度达标标准。
+            if (d === 'easy') return { delayMin: 6000, delayMax: 9000, accuracy: .6 };
+            if (d === 'medium') return { delayMin: 4000, delayMax: 7000, accuracy: .8 };
+            if (d === 'hard') return { delayMin: 2500, delayMax: 4500, accuracy: .95 };
+            return { delayMin: 4000, delayMax: 7000, accuracy: .8 }
         }
 
         // ======= 游戏逻辑 =======
